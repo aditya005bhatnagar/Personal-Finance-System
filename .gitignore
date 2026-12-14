@@ -1,0 +1,27 @@
+
+# Python virtual environments
+venv/
+.venv/
+**/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Raw Kaggle dataset
+dataset/raw/
