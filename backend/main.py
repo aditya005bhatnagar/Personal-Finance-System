@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from database import engine, Base
 
 # Import models
-from models.user import User
+from models.users import User
 from models.category import Category
 from models.transaction import Transaction
 from models.budget import Budget
