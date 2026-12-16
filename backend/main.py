@@ -1,6 +1,6 @@
 
 from fastapi import FastAPI
-
+from routers.predictions import router as predictions_router
 from database import engine, Base
 
 # Import models
@@ -14,6 +14,7 @@ app = FastAPI(
     description="Intelligent Personal Finance and Expense Prediction System",
     version="1.0.0"
 )
+app.include_router(predictions_router)
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
