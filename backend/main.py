@@ -1,8 +1,9 @@
 
 from fastapi import FastAPI
-from routers.predictions import router as predictions_router
 from database import engine, Base
+from routers.predictions import router as predictions_router
 from routers.dashboard import router as dashboard_router
+from routers.transactions import router as transactions_router
 
 # Import models
 from models.users import User
@@ -17,6 +18,7 @@ app = FastAPI(
 )
 app.include_router(predictions_router)
 app.include_router(dashboard_router)
+app.include_router(transactions_router)
 
 # Create database tables
 Base.metadata.create_all(bind=engine)

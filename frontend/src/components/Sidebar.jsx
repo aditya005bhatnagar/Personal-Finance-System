@@ -1,3 +1,4 @@
+
 import {
   LayoutDashboard,
   Wallet,
@@ -7,7 +8,7 @@ import {
   CircleDollarSign
 } from "lucide-react";
 
-function Sidebar() {
+function Sidebar({ activePage, setActivePage }) {
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard },
     { name: "Transactions", icon: Receipt },
@@ -24,14 +25,16 @@ function Sidebar() {
       </div>
 
       <nav className="space-y-3">
-        {menuItems.map((item, index) => {
+        {menuItems.map((item) => {
           const Icon = item.icon;
+          const isActive = activePage === item.name;
 
           return (
             <button
               key={item.name}
+              onClick={() => setActivePage(item.name)}
               className={`flex items-center gap-3 w-full p-3 rounded-xl transition ${
-                index === 0
+                isActive
                   ? "bg-emerald-500 text-slate-950"
                   : "text-slate-400 hover:bg-slate-800 hover:text-white"
               }`}
